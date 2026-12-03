@@ -179,7 +179,20 @@ footer .big{font:900 clamp(40px,10vw,140px) Unbounded,Montserrat,sans-serif;lett
 .rev figcaption{color:var(--soft);font-size:14px}
 .revcta{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-radius:24px;border:1px solid var(--line);padding:20px 22px;background:var(--card)}
 .revcta p{margin:0;flex:1 1 260px;color:var(--soft)}
+.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.who div{border-radius:24px;border:1px solid var(--line);background:var(--card);padding:22px}
+.who h3{font-size:18px;text-transform:none;letter-spacing:-.01em;margin-bottom:8px}
+.who p{margin:0;color:var(--soft)}
+.biz-t{font-size:20px;text-transform:none;letter-spacing:-.01em;margin:32px 0 12px}
+.biz{list-style:none;padding:0;margin:0 0 18px;display:flex;flex-wrap:wrap;gap:10px}
+.biz li{border:1px solid var(--line);border-radius:999px;padding:10px 18px;font-weight:700;background:var(--card)}
+.part{border-radius:32px;padding:clamp(24px,4vw,48px);border:1px solid rgba(255,45,58,.4);background:linear-gradient(140deg,rgba(255,45,58,.2),rgba(255,45,58,.03) 60%)}
+.plist{margin:0 0 24px;padding-left:20px}
+.plist li{padding:6px 0}
+@media(max-width:1000px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.who{grid-template-columns:minmax(0,1fr)}.part h2{font-size:clamp(22px,7vw,34px);overflow-wrap:anywhere}}
 @media(max-width:1100px){nav .links{display:none}}
+@media(max-width:380px){h2{font-size:28px}}
 @media(max-width:1000px){.info{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1000px){.prices{grid-template-columns:repeat(3,minmax(0,1fr))}.steps,.contacts{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
 :lang(kk) h1,:lang(kk) h2{overflow-wrap:anywhere}
@@ -193,7 +206,7 @@ footer .big{font:900 clamp(40px,10vw,140px) Unbounded,Montserrat,sans-serif;lett
 
 <nav>
   <a class="logo" href="#top">CHILL<i>·</i>COFFEE</a>
-  <div class="links"><a href="#flavors" data-k="n1">Вкусы</a><a href="#info" data-k="n7">Состав</a><a href="#prices" data-k="n2">Цены</a><a href="#order" data-k="n3">Заказ</a><a href="#reviews" data-k="n8">Отзывы</a><a href="#faq" data-k="n4">Вопросы</a><a href="https://www.instagram.com/chillcoffee_almaty/" target="_blank" rel="noopener">Instagram</a></div>
+  <div class="links"><a href="#flavors" data-k="n1">Вкусы</a><a href="#info" data-k="n7">Состав</a><a href="#partners" data-k="n9">Опт</a><a href="#prices" data-k="n2">Цены</a><a href="#order" data-k="n3">Заказ</a><a href="#reviews" data-k="n8">Отзывы</a><a href="#faq" data-k="n4">Вопросы</a><a href="https://www.instagram.com/chillcoffee_almaty/" target="_blank" rel="noopener">Instagram</a></div>
   <button type="button" class="lang" id="lang" aria-label="Тілді ауыстыру / Сменить язык">ҚАЗ</button>
   <a class="btn red" href="#order" data-k="n6">Заказать</a>
 </nav>
@@ -213,7 +226,7 @@ footer .big{font:900 clamp(40px,10vw,140px) Unbounded,Montserrat,sans-serif;lett
       <div class="chips">
         <div class="chip"><b>132 мг</b><span data-k="c1">кофеина в HARD</span></div>
         <div class="chip"><b>2 ккал</b><span data-k="c2">в 100 мл HARD</span></div>
-        <div class="chip"><b>7</b><span data-k="c3">вкусов</span></div>
+        <div class="chip"><b>8</b><span data-k="c3">вкусов</span></div>
       </div>
     </div>
     <div class="hphoto"><img src="img/hero-dark.jpg" alt="Линейка банок Chill Coffee на тёмном фоне с дымом" width="1100" height="1375"></div>
@@ -236,9 +249,27 @@ footer .big{font:900 clamp(40px,10vw,140px) Unbounded,Montserrat,sans-serif;lett
     <div class="railnav"><button type="button" id="prev" aria-label="Назад">←</button><button type="button" id="next" aria-label="Вперёд">→</button></div>
 
     <div class="vs">
-      <div class="fade" style="--c:var(--red)"><span class="tag t-HARD">HARD</span><div class="big">0,33 л</div><ul data-k="v1"><li>Алюминиевая банка</li><li>Без сахара, на подсластителях, 2 ккал в 100 мл</li><li>132 мг кофеина, как двойной эспрессо</li><li>Для спорта и активного дня</li></ul></div>
-      <div class="fade" style="--c:var(--yel)"><span class="tag t-LIGHT">LIGHT</span><div class="big">0,35 л</div><ul data-k="v2"><li>Прозрачная пластиковая банка</li><li>Натуральный кофе и фруктовые соки</li><li>Средняя газация</li><li>Для города и молодёжи</li></ul></div>
+      <div class="fade" style="--c:var(--red)"><span class="tag t-HARD">HARD</span><div class="big">0,33 л</div><ul data-k="v1"><li>Двойной эспрессо (2×)</li><li>Алюминиевая банка</li><li>Без сахара, на подсластителях, 2 ккал в 100 мл</li><li>132 мг кофеина, как двойной эспрессо</li><li>Для спорта и активного дня</li></ul></div>
+      <div class="fade" style="--c:var(--yel)"><span class="tag t-LIGHT">LIGHT</span><div class="big">0,35 л</div><ul data-k="v2"><li>Одинарный эспрессо (1×), меньше кофеина</li><li>Больше вкуса сока, без сахара</li><li>Прозрачная пластиковая банка</li><li>Натуральный кофе и фруктовые соки</li><li>Средняя газация</li><li>Для города и молодёжи</li></ul></div>
     </div>
+  </div>
+</section>
+
+<section class="band" id="for" style="padding-top:0">
+  <div class="wrap" data-k="w0">
+    <div class="kick fade">Кому подойдёт</div>
+    <h2 class="fade">Для кого <span class="grad">Chill Coffee</span></h2>
+    <div class="who">
+      <div class="fade"><h3>Спорт и тренировки</h3><p>HARD: двойной эспрессо, 132 мг кофеина, без сахара и всего 2 ккал в 100 мл.</p></div>
+      <div class="fade"><h3>Учёба и работа</h3><p>Кофеин бодрит и помогает собраться, когда нужна концентрация.</p></div>
+      <div class="fade"><h3>Дорога и долгий день</h3><p>Холодный кофе в банке, который удобно взять с собой.</p></div>
+      <div class="fade"><h3>Игры и отдых с друзьями</h3><p>Газированный и яркий: кола, гранат, ягоды, цитрусы.</p></div>
+      <div class="fade"><h3>Любителям фруктов</h3><p>LIGHT: одинарный эспрессо, меньше кофеина и больше вкуса сока.</p></div>
+      <div class="fade"><h3>Тем, кто следит за сахаром</h3><p>В составе нет сахара, сладость дают подсластители.</p></div>
+    </div>
+    <h3 class="fade biz-t">Для бизнеса и любых точек продаж</h3>
+    <ul class="biz fade"><li>Спортзалы</li><li>Кофейни</li><li>Игровые клубы</li><li>Заправки</li><li>Магазины</li><li>Другие точки продаж</li></ul>
+    <p class="small fade">Не рекомендуется детям до 18 лет, при беременности и кормлении грудью, людям с повышенной нервной возбудимостью, бессонницей, артериальной гипертензией.</p>
   </div>
 </section>
 
@@ -338,9 +369,21 @@ footer .big{font:900 clamp(40px,10vw,140px) Unbounded,Montserrat,sans-serif;lett
   </div>
 </section>
 
+<section class="band" id="partners" style="padding-top:0">
+  <div class="wrap">
+    <div class="part" data-k="x0">
+      <div class="kick fade">Сотрудничество</div>
+      <h2 class="fade">Ищем оптовых клиентов <span class="grad">и дистрибьюторов</span></h2>
+      <p class="lead fade">Приглашаем магазины, сети, кофейни, спортзалы, игровые клубы, заправки, оптовиков и дистрибьюторов. Объёмы, цены и условия обсудим индивидуально.</p>
+      <ul class="plist fade"><li>Оптовая цена от 900 ₸ за банку с НДС при заказе от 1000 банок</li><li>Официальная работа через ИП «ETT GROUP», счёт на оплату</li><li>Помощь с выкладкой и оригинальная продукция</li><li>Отдельные условия для сетей и дистрибьюторов</li></ul>
+      <a class="btn wa" id="partWa" href="#">Оставить заявку в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="kick fade" data-k="s0">Сотрудничество</div>
+    <div class="kick fade" data-k="s0">Как мы работаем</div>
     <h2 class="fade" data-k="s1">Как мы работаем</h2>
     <div class="steps" data-k="s2">
       <div class="fade"><h3>Заявка</h3><p>Собери заказ на сайте или напиши в WhatsApp.</p></div>
@@ -433,7 +476,8 @@ const FLAVORS = [
   {line:'HARD',  name:'Бамбл Апельсин', img:'arman-poster',        c:'#ff8a1f', text:'Апельсин и крепкий кофе', isNew:true, kz:['Бамбл Апельсин','Апельсин және күшті кофе']},
   {line:'LIGHT', name:'Лимон-лайм',     img:'lemon-lime',    c:'#b6e23a', text:'Цитрусовая прохлада и эспрессо', kz:['Лимон-лайм','Цитрус салқындығы және эспрессо']},
   {line:'LIGHT', name:'Манго-маракуйя', img:'mango',         c:'#ffb321', text:'Тропики в насыщенном кофе', kz:['Манго-маракуйя','Қою кофедегі тропик дәмі']},
-  {line:'LIGHT', name:'Вишня-гранат',   img:'cherry-granat', c:'#d81b60', text:'Вишня, гранат и натуральный кофе', kz:['Шие-анар','Шие, анар және табиғи кофе']}
+  {line:'LIGHT', name:'Вишня-гранат',   img:'cherry-granat', c:'#d81b60', text:'Вишня, гранат и натуральный кофе', kz:['Шие-анар','Шие, анар және табиғи кофе']},
+  {line:'LIGHT', name:'Апельсин',       img:'light-orange',  c:'#ff9f1c', text:'Лёгкий апельсин и эспрессо', kz:['Апельсин','Жеңіл апельсин және эспрессо']}
 ];
 const REVIEWS = [   // настоящие отзывы клиентов, например из Instagram:
   // {name:'@ник_в_инстаграм', text:'Текст отзыва как есть'},
@@ -444,6 +488,8 @@ const $ = id => document.getElementById(id);
 const fmt = n => n.toLocaleString('ru-RU').replace(/ /g,' ') + ' ₸';
 const wa = t => 'https://wa.me/' + WHATSAPP + (t ? '?text=' + encodeURIComponent(t) : '');
 ['heroWa','footWa'].forEach(i => $(i).href = wa('Здравствуйте! Интересует Chill Coffee.'));
+const setPart = () => $('partWa').href = wa('Здравствуйте! Хочу обсудить сотрудничество с Chill Coffee: опт / дистрибуция.\nКомпания:\nГород:\nПримерный объём:');
+setPart();
 
 let LANG = 'ru';
 try { if (localStorage.getItem('cc-lang') === 'kz') LANG = 'kz'; } catch (_) {}
@@ -533,15 +579,15 @@ $('copyPhone').addEventListener('click', async () => {
 
 /* Казахский перевод текстов страницы. Русский берётся из самой страницы. */
 const KZ = {
-  n1:'Дәмдер', n2:'Бағалар', n3:'Тапсырыс', n4:'Сұрақтар', n5:'Байланыс', n6:'Тапсырыс беру', n7:'Құрамы', n8:'Пікірлер',
+  n1:'Дәмдер', n2:'Бағалар', n3:'Тапсырыс', n4:'Сұрақтар', n5:'Байланыс', n6:'Тапсырыс беру', n7:'Құрамы', n8:'Пікірлер', n9:'Көтерме',
   h0:'Алматыдағы ресми дистрибьютор',
   h1:'<span>Кофеден</span><span>де <span class="grad" style="display:inline">артық</span></span>',
   h2:'Chill Coffee эспрессо-тонигі: банкадағы қос эспрессо, тоник және жарқын дәм. UFC жауынгерлерінің таңдауы. Дүкендерге, спорт залдарына, кофеханаларға және жанармай бекеттеріне көтерме және бөлшек сауда.',
   h3:'Тапсырыс жинау', c1:'HARD-тағы кофеин', c2:'HARD 100 мл-де', c3:'дәм',
   f0:'Екі желі', f1:'<span class="out">Өз</span> қуатыңды таңда',
   f2:'HARD қуат пен спорт үшін, LIGHT жемісті ұнататындар үшін. Бір тапсырыста дәмдерді араластыруға болады.', f3:'Барлығы',
-  v1:'<li>Алюминий банка</li><li>Қантсыз, тәттілендіргіштермен, 100 мл-де 2 ккал</li><li>132 мг кофеин, қос эспрессо сияқты</li><li>Спорт пен белсенді күнге арналған</li>',
-  v2:'<li>Мөлдір пластик банка</li><li>Табиғи кофе және жеміс шырындары</li><li>Орташа газдалған</li><li>Қала мен жастарға арналған</li>',
+  v1:'<li>Қос эспрессо (2×)</li><li>Алюминий банка</li><li>Қантсыз, тәттілендіргіштермен, 100 мл-де 2 ккал</li><li>132 мг кофеин, қос эспрессо сияқты</li><li>Спорт пен белсенді күнге арналған</li>',
+  v2:'<li>Бір эспрессо (1×), кофеин азырақ</li><li>Шырын дәмі көбірек, қантсыз</li><li>Мөлдір пластик банка</li><li>Табиғи кофе және жеміс шырындары</li><li>Орташа газдалған</li><li>Қала мен жастарға арналған</li>',
   p0:'Баға тізімі', p1:'Көп алсаң, <span class="grad">аз төлейсің</span>',
   p2:'Барлық баға ҚҚС 16% қоса алғанда көрсетілген. Көлем бүкіл тапсырыс бойынша есептеледі, барлық дәм бірге. Бір қаптамада 6 банка.',
   p3:'Бір банканың бағасы, ҚҚС 16% қоса алғанда. «ETT GROUP» ЖК арқылы ресми жұмыс істейміз, төлем шотын береміз. Желілер мен дистрибьюторлар үшін шарттарды жеке келісеміз.',
@@ -550,7 +596,7 @@ const KZ = {
   m0:'Жаңалық', m1:'Арман Царукянның HARD желісіндегі авторлық дәмі: эспрессо кофе, апельсин дәмі және банкада 132 мг кофеин. Қантсыз, тәттілендіргіштермен. Алматыда қазір сатылымда.', m2:'Тапсырысқа қосу',
   a0:'Бренд амбассадоры', a1:'Chill Coffee амбассадоры',
   a2:'Әлемдік деңгейдегі UFC жауынгері жаттығулар мен турнирлерде Chill Coffee таңдайды. Оның өз сериясы бар: банкасында қолтаңбасы бар HARD «Бамбл Апельсин».', a3:'Арманның дәміне тапсырыс беру',
-  s0:'Ынтымақтастық', s1:'Қалай жұмыс істейміз',
+  s0:'Жұмыс тәртібі', s1:'Қалай жұмыс істейміз',
   s2:'<div class="fade in"><h3>Өтінім</h3><p>Тапсырысты сайтта жина немесе WhatsApp-қа жаз.</p></div><div class="fade in"><h3>Төлем</h3><p>Kaspi немесе заңды тұлғаларға төлем шоты.</p></div><div class="fade in"><h3>Жеткізу</h3><p>Алматы мен Алматы облысы бойынша жылдам.</p></div><div class="fade in"><h3>Қолдау</h3><p>Түпнұсқа өнім және сөреге қоюға көмек.</p></div>',
   q0:'Сұрақтар мен жауаптар', q1:'Тапсырыс алдында не білу керек',
   q2:'<details><summary>Тапсырысты қалай беремін?</summary><p>Жоғарыдағы калькуляторда тапсырыс жинап, «Тапсырысты WhatsApp-қа жіберу» немесе «Kaspi арқылы төлеу» батырмасын басыңыз. Тауардың бар-жоғын және жеткізу уақытын растаймыз.</p></details><details><summary>Ең аз тапсырыс қанша?</summary><p>1 банкадан бастап. Банка бағасы 6, 36, 100 және 1000 банкадан бастап төмендейді. Дәмдерді араластыруға болады: жалпы саны есептеледі.</p></details><details><summary>Қалай төлеймін?</summary><p>Kaspi Pay арқылы, Kaspi-ге аударым жасап немесе заңды тұлғаларға «ETT GROUP» ЖК төлем шоты бойынша. Барлық баға ҚҚС 16% қоса алғанда көрсетілген.</p></details><details><summary>Қайда жеткізесіздер?</summary><p>Алматы мен Алматы облысы бойынша. Жеткізу бағасы мен уақытын тапсырысты растағанда WhatsApp-та айтамыз.</p></details><details><summary>HARD пен LIGHT айырмашылығы неде?</summary><p>HARD: алюминий банка 0,33 л, қантсыз, 132 мг кофеин. LIGHT: мөлдір банка 0,35 л, табиғи кофе және жеміс шырындары, орташа газдалған.</p></details><details><summary>Chill Coffee қайда өндіріледі?</summary><p>Ресейде: «ДИЗИВ-БЛ» ЖШС, РСО-Алания, Дигора қ. Ресейде жасалған және құйылған. Алматыда біз ресми дистрибьютормыз.</p></details><details><summary>Сертификаттары бар ма?</summary><p>Өнім МСТ Р 52844-2007 бойынша шығарылады және ТР ТС 021/2011 «Тамақ өнімдерінің қауіпсіздігі туралы» техникалық регламентіне сәйкес келеді. Банкада ЕАС белгісі бар.</p></details><details><summary>Сусында қант бар ма?</summary><p>Құрамында қант жоқ. Тәттілікті тәттілендіргіштер береді: калий ацетосульфамы, сукралоза, сахарин және стевиолгликозидтер. HARD-тың 100 мл-інде 0,1 г көмірсу және 2 ккал.</p></details><details><summary>Бұл энергетик пе?</summary><p>Бұл эспрессо кофе негізіндегі алкогольсіз сергітетін газдалған сусын. HARD банкасында 132 мг кофеин бар, бұл тәуліктік мөлшердің 33%-ы. Құрамында көк шай сығындысы да бар.</p></details><details><summary>Қалай сақтау керек және жарамдылық мерзімі қандай?</summary><p>+2-ден +20 °C-қа дейін қараңғы жерде 12 ай. Ашылған банканы тоңазытқышта бір тәуліктен артық сақтамаңыз. Салқын күйінде ішіңіз.</p></details><details><summary>Кімге ұсынылмайды?</summary><p>18 жасқа толмаған балаларға, жүктілік және бала емізу кезеңінде, жүйке жүйесінің қозғыштығы жоғары, ұйқысыздығы бар және артериялық гипертензиясы бар адамдарға. HARD-тың бір банкасында 132 мг кофеин бар, бұл тәуліктік мөлшердің 33%-ы.</p></details><details><summary>Дүкендер мен кофеханалармен жұмыс істейсіздер ме?</summary><p>Иә. Дүкендерге, спорт залдарына, кофеханаларға және жанармай бекеттеріне жеткіземіз, сөреге қоюға көмектесеміз. Желілер мен дистрибьюторлар үшін шарттарды жеке келісеміз.</p></details>',
@@ -586,6 +632,24 @@ const KZ = {
       </div>
     </div>`,
   r0:'Пікірлер', r1:'Клиенттер <span class="grad">не дейді</span>', r2:'Сатып алушылардың жаңа пікірлерін, фото және видеоларын біздің Instagram-нан қараңыз.', r3:'Instagram-да пікірлерді көру',
+  w0:`<div class="kick fade in">Кімге лайық</div>
+    <h2 class="fade in"><span class="grad">Chill Coffee</span> кімге арналған</h2>
+    <div class="who">
+      <div class="fade in"><h3>Спорт және жаттығу</h3><p>HARD: қос эспрессо, 132 мг кофеин, қантсыз және 100 мл-де небәрі 2 ккал.</p></div>
+      <div class="fade in"><h3>Оқу және жұмыс</h3><p>Кофеин сергітеді және зейін қажет кезде жинақталуға көмектеседі.</p></div>
+      <div class="fade in"><h3>Жол және ұзақ күн</h3><p>Өзіңізбен алып жүруге ыңғайлы банкадағы салқын кофе.</p></div>
+      <div class="fade in"><h3>Ойын және достармен демалыс</h3><p>Газдалған әрі жарқын: кола, анар, жидектер, цитрус.</p></div>
+      <div class="fade in"><h3>Жеміс ұнататындарға</h3><p>LIGHT: бір эспрессо, кофеин азырақ, шырын дәмі көбірек.</p></div>
+      <div class="fade in"><h3>Қантты бақылайтындарға</h3><p>Құрамында қант жоқ, тәттілікті тәттілендіргіштер береді.</p></div>
+    </div>
+    <h3 class="fade in biz-t">Бизнеске және кез келген сауда нүктесіне</h3>
+    <ul class="biz fade in"><li>Спорт залдары</li><li>Кофеханалар</li><li>Ойын клубтары</li><li>Жанармай бекеттері</li><li>Дүкендер</li><li>Басқа сауда нүктелері</li></ul>
+    <p class="small fade in">18 жасқа толмаған балаларға, жүктілік және бала емізу кезеңінде, жүйке жүйесінің қозғыштығы жоғары, ұйқысыздығы бар, артериялық гипертензиясы бар адамдарға ұсынылмайды.</p>`,
+  x0:`<div class="kick fade in">Ынтымақтастық</div>
+      <h2 class="fade in">Көтерме клиенттер мен <span class="grad">дистрибьюторлар іздейміз</span></h2>
+      <p class="lead fade in">Дүкендерді, желілерді, кофеханаларды, спорт залдарын, ойын клубтарын, жанармай бекеттерін, көтерме саудагерлер мен дистрибьюторларды шақырамыз. Көлем, баға және шарттарды жеке келісеміз.</p>
+      <ul class="plist fade in"><li>1000 банкадан бастап тапсырыста ҚҚС-пен бір банка 900 ₸-ден</li><li>«ETT GROUP» ЖК арқылы ресми жұмыс, төлем шоты</li><li>Сөреге қоюға көмек және түпнұсқа өнім</li><li>Желілер мен дистрибьюторлар үшін жеке шарттар</li></ul>
+      <a class="btn wa" id="partWa" href="#">WhatsApp-та өтінім қалдыру</a>`,
   t1:'Пошта', t2:'Жеткізуші', t3:'«ETT GROUP» ЖК'
 };
 const RU = {};
@@ -600,7 +664,7 @@ function applyLang(){
   $('lang').textContent = kz() ? 'РУС' : 'ҚАЗ';
   $('client').placeholder = kz() ? 'Мысалы, «Береке» дүкені' : 'Например, магазин «Береке»';
   $('payPhone').textContent = KASPI_PHONE; $('payName').textContent = KASPI_NAME;
-  drawFlavors(); drawTables(); calc();
+  setPart(); drawFlavors(); drawTables(); calc();
 }
 $('lang').addEventListener('click', () => {
   LANG = kz() ? 'ru' : 'kz';
