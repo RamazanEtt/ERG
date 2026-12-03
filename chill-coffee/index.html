@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chill Coffee Алматы</title>
+<meta name="description" content="Chill Coffee — эспрессо-тоник в Алматы. Официальный дистрибьютор. Опт и розница.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Onest:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: энергия спорта и ночного города, дерзко и дорого
+IDEA: неоновая витрина: банки светятся цветом своего вкуса
+PICTURE: настоящие фото банок с цветным свечением, бегущая строка вкусов
+COLOUR and TYPE: глубокий чёрный, белый, красный бренда, свечение каждого вкуса; Unbounded 900 + Onest
+LAYOUT: огромный заголовок, линейка банок, бегущая строка, карусель вкусов, ценники, калькулятор, контакты
+*/
+:root{--bg:#060607;--ink:#f7f5f2;--soft:#9b9893;--card:rgba(255,255,255,.04);--line:rgba(255,255,255,.1);--red:#ff2d3a;--yel:#ffd23f;--vio:#7b4dff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+main,nav,footer{position:relative;z-index:1}
+h1,h2,h3{font-family:Unbounded,sans-serif;line-height:.98;text-wrap:balance;margin:0 0 .45em;font-weight:900;letter-spacing:-.035em}
+h2{font-size:clamp(34px,6vw,72px);text-transform:uppercase}
+h3{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.15}
+a{color:inherit}img{display:block;max-width:100%}
+.band{padding:clamp(44px,7vw,110px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.kick{display:inline-flex;align-items:center;gap:10px;font-weight:700;font-size:14px;color:var(--soft);margin-bottom:18px}
+.kick::before{content:"";width:28px;height:2px;background:var(--red)}
+.lead{color:var(--soft);font-size:18px;max-width:38em;margin:0 0 2em}
+.out{-webkit-text-stroke:1.5px var(--ink);color:transparent}
+.grad{background:linear-gradient(95deg,var(--red),#ff7a2f 45%,var(--yel));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* nav */
+nav{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:22px;flex-wrap:wrap;padding:12px max(5vw,16px);background:rgba(6,6,7,.72);backdrop-filter:blur(16px) saturate(1.4);border-bottom:1px solid var(--line)}
+.logo{font:900 17px Unbounded,sans-serif;text-decoration:none;margin-right:auto;letter-spacing:-.03em}
+.logo i{font-style:normal;color:var(--red)}
+nav .links{display:flex;gap:22px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--soft);font-weight:500}
+nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:0;font:700 16px Onest,sans-serif;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,button:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+.red{background:var(--red);color:#fff;box-shadow:0 10px 40px -8px rgba(255,45,58,.7)}
+.glass{background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);backdrop-filter:blur(10px)}
+.wa{background:#25d366;color:#04210c}.kaspi{background:#f14635;color:#fff}
+nav .btn{min-height:44px;padding:0 20px}
+/* hero */
+.hero{position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;width:900px;height:900px;right:-200px;top:-120px;background:radial-gradient(circle,rgba(255,45,58,.35),rgba(123,77,255,.18) 40%,transparent 68%);filter:blur(30px);pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hphoto{position:relative;border-radius:32px;overflow:hidden;aspect-ratio:4/5;box-shadow:0 40px 120px -30px rgba(255,45,58,.5);border:1px solid var(--line)}
+.hphoto img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
+.hphoto:hover img{transform:scale(1.04)}
+.hero h1{font-size:clamp(44px,7.4vw,108px);text-transform:uppercase;margin-bottom:.25em}
+.hero h1 span{display:block}
+.hero-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.hero p{font-size:19px;color:var(--soft);max-width:30em;margin:0}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stage{position:relative;margin-top:clamp(28px,4vw,56px);border-radius:32px 32px 0 0;overflow:hidden;background:linear-gradient(180deg,#f2f2f3,#d9d9dc);aspect-ratio:2050/900}
+.stage img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .6s}
+.stage:hover img{transform:scale(1.05)}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:32px}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 18px;font-size:14px;color:var(--soft)}
+.chip b{display:block;font:900 22px Unbounded,sans-serif;color:#fff;letter-spacing:-.02em}
+/* marquee */
+.marq{border-block:1px solid var(--line);background:var(--red);color:#fff;overflow:hidden;transform:rotate(-1.2deg);margin:-6px -10px 0}
+.marq div{display:flex;gap:40px;width:max-content;padding:16px 0;font:900 clamp(20px,3vw,30px) Unbounded,sans-serif;text-transform:uppercase;letter-spacing:-.02em;animation:run 28s linear infinite}
+.marq span::after{content:"✦";margin-left:40px;color:#1a0002}
+@keyframes run{to{transform:translateX(-50%)}}
+/* flavors */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:700 15px Onest;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px;scrollbar-width:thin}
+.fl{flex:0 0 clamp(230px,26vw,300px);scroll-snap-align:start;position:relative;border-radius:24px;overflow:hidden;background:#000;border:1px solid var(--line);transition:transform .35s,box-shadow .35s}
+.fl:hover{transform:translateY(-6px);box-shadow:0 30px 60px -20px var(--c)}
+.fl img{aspect-ratio:603/715;object-fit:cover;width:100%}
+.fl .tx{position:absolute;inset:auto 0 0 0;padding:60px 16px 16px;background:linear-gradient(transparent,rgba(0,0,0,.92) 55%)}
+.fl h3{margin:6px 0 2px;font-size:19px}
+.fl p{margin:0;color:#bdb9b4;font-size:14px}
+.fl[hidden]{display:none}
+.tag{display:inline-block;font:800 11px Onest;padding:4px 10px;border-radius:999px;letter-spacing:.02em}
+.t-HARD{background:var(--red);color:#fff}.t-LIGHT{background:var(--yel);color:#1a1400}.t-NEW{background:#fff;color:#000}
+.railnav{display:flex;gap:8px;justify-content:flex-end;margin-top:6px}
+.railnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:40px}
+.vs>div{position:relative;border-radius:28px;padding:28px;border:1px solid var(--line);background:var(--card);overflow:hidden}
+.vs>div::before{content:"";position:absolute;width:300px;height:300px;right:-90px;top:-120px;border-radius:50%;filter:blur(50px);opacity:.45;background:var(--c)}
+.vs .big{font:900 clamp(40px,6vw,64px) Unbounded,sans-serif;letter-spacing:-.04em;margin:10px 0 6px;position:relative}
+.vs ul{list-style:none;padding:0;margin:0;position:relative}
+.vs li{padding:10px 0;border-top:1px solid var(--line);color:#d6d2cd}
+/* prices */
+.prices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.pr{position:relative;border-radius:24px;padding:22px 18px;border:1px solid var(--line);background:var(--card);transition:all .3s;display:flex;flex-direction:column;min-height:190px}
+.pr .q{font-weight:700}
+.pr small{color:var(--soft);font-size:14px}
+.pr .v{margin-top:auto;font:900 clamp(26px,2.8vw,36px) Unbounded,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.pr .v i{font:500 14px Onest;font-style:normal;color:var(--soft);letter-spacing:0}
+.pr.best{background:linear-gradient(160deg,rgba(255,45,58,.22),rgba(255,45,58,.04));border-color:rgba(255,45,58,.5)}
+.pr.on{border-color:var(--yel);box-shadow:0 0 0 2px var(--yel),0 20px 50px -20px rgba(255,210,63,.6);transform:translateY(-4px)}
+.note{color:var(--soft);font-size:14px;margin-top:18px;max-width:52em}
+/* order */
+.order{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:start}
+.rows{border-radius:28px;border:1px solid var(--line);background:var(--card);padding:6px 20px}
+.row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border-bottom:0}
+.row img{width:46px;height:56px;object-fit:cover;border-radius:10px;flex:none}
+.row .nm{flex:1;font-weight:700}
+.row .nm small{display:block;color:var(--soft);font-weight:500}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:46px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:700 14px Onest;cursor:pointer}
+.step input{width:70px;height:44px;text-align:center;font:700 16px Onest;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink)}
+.sum{position:sticky;top:88px;border-radius:28px;padding:26px;background:linear-gradient(160deg,#1a0b0d,#0c0c0e 60%);border:1px solid rgba(255,45,58,.35);box-shadow:0 30px 80px -30px rgba(255,45,58,.55)}
+.sum .lbl{color:var(--soft)}
+.sum .big{font:900 clamp(36px,5vw,54px) Unbounded,sans-serif;white-space:nowrap;letter-spacing:-.04em;margin:.05em 0}
+.sum dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:14px 0;color:var(--soft)}
+.sum dd{margin:0;text-align:right;color:var(--ink);font-weight:700;white-space:nowrap}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--yel));transition:width .4s}
+.warn{color:var(--yel);font-weight:600;font-size:14px;min-height:1.5em}
+.sum .btn{width:100%;margin-top:10px}
+.sum label{display:block;font-size:14px;color:var(--soft);margin-top:14px}
+.sum input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--ink);font:16px Onest;padding:0 16px;margin-top:6px}
+.small{font-size:13px;color:var(--soft);margin:12px 0 0}
+/* promo */
+.promo{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:center}
+.promo .ph{position:relative;border-radius:32px;overflow:hidden}
+.promo .ph::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:32px}
+.promo img{width:100%;max-height:600px;object-fit:cover}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps div{border-radius:24px;padding:24px;border:1px solid var(--line);background:var(--card);counter-increment:s}
+.steps div::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--red);color:#fff;font:900 16px Unbounded;margin-bottom:16px}
+.steps p{color:var(--soft);margin:0}
+/* ambassador */
+.amb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
+.amb .name{font:900 clamp(40px,7vw,96px) Unbounded,sans-serif;letter-spacing:-.05em;line-height:.92;text-transform:uppercase;margin:12px 0 18px}
+.amb .role{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.gal img{flex:0 0 clamp(220px,28vw,320px);aspect-ratio:3/4;object-fit:cover;border-radius:24px;scroll-snap-align:start;border:1px solid var(--line)}
+dialog{border:1px solid rgba(255,45,58,.4);border-radius:28px;background:#111013;color:var(--ink);padding:28px;width:min(440px,calc(100vw - 32px));box-shadow:0 40px 120px -20px rgba(255,45,58,.5)}
+dialog::backdrop{background:rgba(0,0,0,.7);backdrop-filter:blur(6px)}
+dialog .amt{font:900 40px Unbounded,sans-serif;letter-spacing:-.04em;margin:2px 0 14px;white-space:nowrap}
+dialog .lbl{color:var(--soft)}
+dialog ol{padding-left:1.2em;color:#d6d2cd;margin:0 0 18px}dialog li{margin:6px 0}
+dialog .x{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+footer{border-top:1px solid var(--line)}
+footer .big{font:900 clamp(40px,10vw,140px) Unbounded,sans-serif;letter-spacing:-.05em;line-height:.9;margin:0 0 40px;text-transform:uppercase}
+.contacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;color:var(--soft)}
+.contacts b{display:block;color:var(--ink);margin-bottom:4px}
+.fade{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.fade.in{opacity:1;transform:none}
+@media(max-width:1000px){.prices{grid-template-columns:repeat(3,minmax(0,1fr))}.steps,.contacts{grid-template-columns:repeat(2,minmax(0,1fr))}.order{grid-template-columns:minmax(0,1fr)}.sum{position:static}}
+@media(max-width:700px){.hgrid,.amb,.promo,.vs{grid-template-columns:minmax(0,1fr)}.hphoto{aspect-ratio:1/1}nav .links{display:none}.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.chip b{font-size:18px}.chip{padding:10px 14px}}
+@media(max-width:420px){.steps,.contacts{grid-template-columns:minmax(0,1fr)}.row{flex-wrap:wrap}.row .nm{flex-basis:calc(100% - 64px)}.step{margin-left:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.marq div{animation:none}.fade{opacity:1;transform:none;transition:none}.btn,.fl,.stage img{transition:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#top">CHILL<i>·</i>COFFEE</a>
+  <div class="links"><a href="#flavors">Вкусы</a><a href="#ambassador">Амбассадор</a><a href="#prices">Цены</a><a href="#order">Заказ</a><a href="#contacts">Контакты</a></div>
+  <a class="btn red" href="#order">Заказать</a>
+</nav>
+
+<main>
+<header class="hero band" id="top">
+  <div class="wrap hgrid">
+    <div>
+      <div class="kick">Официальный дистрибьютор в Алматы</div>
+      <h1><span>Больше,</span><span>чем <span class="grad" style="display:inline">кофе</span></span></h1>
+      <p>Эспрессо-тоник Chill Coffee: двойной эспрессо, тоник и яркий вкус в банке. Выбор бойцов UFC. Опт и розница для магазинов, спортзалов, кофеен и заправок.</p>
+      <div class="cta" style="margin-top:26px">
+        <a class="btn red" href="#order">Собрать заказ</a>
+        <a class="btn glass" id="heroWa" href="#">WhatsApp</a>
+      </div>
+      <div class="chips">
+        <div class="chip"><b>132 мг</b>кофеина в HARD</div>
+        <div class="chip"><b>0 г</b>сахара в HARD</div>
+        <div class="chip"><b>7</b>вкусов</div>
+      </div>
+    </div>
+    <div class="hphoto"><img src="img/hero-dark.jpg" alt="Линейка банок Chill Coffee на тёмном фоне с дымом" width="1100" height="1375"></div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div id="marq"></div></div>
+
+<section class="band" id="flavors">
+  <div class="wrap">
+    <div class="kick fade">Две линейки</div>
+    <h2 class="fade">Выбери <span class="out">свой</span> заряд</h2>
+    <p class="lead fade">HARD для энергии и спорта, LIGHT для тех, кто любит фрукты. Вкусы можно смешивать в одном заказе.</p>
+    <div class="tabs" role="group" aria-label="Линейка">
+      <button type="button" data-f="ALL" aria-pressed="true">Все</button>
+      <button type="button" data-f="HARD" aria-pressed="false">HARD</button>
+      <button type="button" data-f="LIGHT" aria-pressed="false">LIGHT</button>
+    </div>
+    <div class="rail" id="rail"></div>
+    <div class="railnav"><button type="button" id="prev" aria-label="Назад">←</button><button type="button" id="next" aria-label="Вперёд">→</button></div>
+
+    <div class="vs">
+      <div class="fade" style="--c:var(--red)"><span class="tag t-HARD">HARD</span><div class="big">0,33 л</div><ul><li>Железная банка</li><li>Без сахара</li><li>132 мг кофеина, как двойной эспрессо</li><li>Для спорта и активного дня</li></ul></div>
+      <div class="fade" style="--c:var(--yel)"><span class="tag t-LIGHT">LIGHT</span><div class="big">0,35 л</div><ul><li>Прозрачная пластиковая банка</li><li>Натуральный кофе и фруктовые соки</li><li>Средняя газация</li><li>Для города и молодёжи</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="prices" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick fade">Прайс</div>
+    <h2 class="fade">Больше берёшь — <span class="grad">меньше платишь</span></h2>
+    <p class="lead fade">Объём считается по всему заказу, все вкусы вместе. В упаковке 6 банок.</p>
+    <div class="prices" id="price"></div>
+    <p class="note">Цена за одну банку. Работаем официально через ИП «ETT GROUP», выставляем счёт на оплату. Для сетей и дистрибьюторов условия обсуждаем отдельно.</p>
+  </div>
+</section>
+
+<section class="band" id="order" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick fade">Калькулятор</div>
+    <h2 class="fade">Собери заказ</h2>
+    <div class="order">
+      <div class="rows" id="rows"></div>
+      <aside class="sum" aria-live="polite">
+        <div class="lbl">Итого</div>
+        <div class="big" id="total">0 ₸</div>
+        <dl><dt>Банок</dt><dd id="cans">0</dd><dt>Цена за банку</dt><dd id="unit">—</dd></dl>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="warn" id="warn"></div>
+        <label for="client">Ваше имя или название магазина</label>
+        <input type="text" id="client" autocomplete="organization" placeholder="Например, магазин «Береке»">
+        <a class="btn kaspi" id="payKaspi" href="#">Оплатить через Kaspi</a>
+        <a class="btn wa" id="sendWa" href="#">Отправить заказ в WhatsApp</a>
+        <p class="small">Заказ придёт нам в WhatsApp. Подтвердим наличие и сроки доставки.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap promo">
+    <div class="ph fade"><img src="img/arman-poster.jpg" alt="Арман Царукян и банка Chill Coffee HARD Бамбл Апельсин" loading="lazy" width="1000" height="1249"></div>
+    <div class="fade">
+      <span class="tag t-NEW">Новинка</span>
+      <h2 style="margin-top:14px">Бамбл <span class="grad">Апельсин</span></h2>
+      <p class="lead">Авторский вкус Армана Царукяна в линейке HARD: двойной эспрессо, натуральный апельсин и ноль сахара. Уже в наличии в Алматы.</p>
+      <a class="btn red" href="#order" data-add="3">Добавить в заказ</a>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="ambassador" style="padding-top:0">
+  <div class="wrap">
+    <div class="amb">
+      <div class="fade">
+        <div class="kick">Амбассадор бренда</div>
+        <div class="name">Арман<br><span class="grad">Царукян</span></div>
+        <div class="role"><span class="tag t-HARD">UFC</span><span class="tag t-NEW">Амбассадор Chill Coffee</span></div>
+        <p class="lead">Боец UFC мирового уровня выбирает Chill Coffee для тренировок и турниров. У него своя серия: HARD «Бамбл Апельсин» с автографом на банке.</p>
+        <a class="btn red" href="#order" data-add="3">Заказать вкус Армана</a>
+      </div>
+      <div class="gal fade">
+        <img src="img/arman-ufc.jpg" alt="Арман Царукян с банкой Chill Coffee на турнире UFC" loading="lazy">
+        <img src="img/arman-bike.jpg" alt="Арман Царукян с банкой Chill Coffee на велотренировке" loading="lazy">
+        <img src="img/arman-keg.jpg" alt="Арман Царукян с большой банкой Chill Coffee Бамбл Апельсин" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap">
+    <div class="kick fade">Сотрудничество</div>
+    <h2 class="fade">Как мы работаем</h2>
+    <div class="steps">
+      <div class="fade"><h3>Заявка</h3><p>Собери заказ на сайте или напиши в WhatsApp.</p></div>
+      <div class="fade"><h3>Оплата</h3><p>Kaspi или счёт на оплату для юрлиц.</p></div>
+      <div class="fade"><h3>Доставка</h3><p>Быстро по Алматы и Алматинской области.</p></div>
+      <div class="fade"><h3>Поддержка</h3><p>Оригинальная продукция и помощь с выкладкой.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="pay" aria-labelledby="payT">
+  <button type="button" class="x" id="payClose" aria-label="Закрыть">×</button>
+  <h3 id="payT">Оплата через Kaspi</h3>
+  <div class="lbl">К оплате</div>
+  <div class="amt" id="payAmt">0 ₸</div>
+  <a class="btn kaspi" id="payLink" href="#" style="width:100%">Оплатить в Kaspi</a>
+  <ol>
+    <li>Нажмите «Оплатить в Kaspi» и введите сумму заказа.</li>
+    <li>После оплаты отправьте нам заказ и чек в WhatsApp.</li>
+  </ol>
+  <p class="small">Или переводом по номеру <b id="payPhone"></b>, получатель <b id="payName"></b>.</p>
+  <button type="button" class="btn glass" id="copyPhone" style="width:100%;margin-top:10px">Скопировать номер</button>
+  <div class="small" id="copyMsg" aria-live="polite"></div>
+  <a class="btn wa" id="paidWa" href="#" style="width:100%;margin-top:10px">Я оплатил, отправить чек</a>
+</dialog>
+
+<footer class="band" id="contacts">
+  <div class="wrap">
+    <p class="big"><span class="out">Chill</span> Coffee<br>Алматы</p>
+    <div class="contacts">
+      <div><b>WhatsApp</b><a id="footWa" href="#">+7 776 045 47 75</a></div>
+      <div><b>Почта</b>chillcoffee.kz@gmail.com</div>
+      <div><b>Instagram</b><a href="https://instagram.com/chillcoffee_almaty">@chillcoffee_almaty</a></div>
+      <div><b>Поставщик</b>ИП «ETT GROUP»</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+/* ===== НАСТРОЙКИ: меняйте только здесь ===== */
+const WHATSAPP = '77760454775';
+const KASPI_LINK = 'https://pay.kaspi.kz/pay/pqwpguhj';   // если появится ссылка Kaspi Pay, вставьте сюда
+const KASPI_PHONE = '+7 707 656 54 90';
+const KASPI_NAME = 'Рамазан';
+const TIERS = [          // цена за 1 банку, ₸
+  {from:1,    name:'Штучно',        note:'от 1 банки',   price:1500},
+  {from:6,    name:'Упаковка',      note:'от 6 банок',   price:1300},
+  {from:36,   name:'6 упаковок',    note:'от 36 банок',  price:1100},
+  {from:100,  name:'Мелкий опт',    note:'от 100 банок', price:1000},
+  {from:1000, name:'Оптовая цена',  note:'от 1000 банок',price:900, best:true}
+];
+const FLAVORS = [
+  {line:'HARD',  name:'Кола',           img:'cola',          c:'#c0622b', text:'Классика колы с крепким кофе'},
+  {line:'HARD',  name:'Гранат',         img:'granat',        c:'#e3262b', text:'Яркий гранат и двойной эспрессо'},
+  {line:'HARD',  name:'Лесные ягоды',   img:'berries',       c:'#7b4dff', text:'Сочная кислинка, долгое послевкусие'},
+  {line:'HARD',  name:'Бамбл Апельсин', img:'arman-poster',        c:'#ff8a1f', text:'Апельсин и крепкий кофе', isNew:true},
+  {line:'LIGHT', name:'Лимон-лайм',     img:'lemon-lime',    c:'#b6e23a', text:'Цитрусовая прохлада и эспрессо'},
+  {line:'LIGHT', name:'Манго-маракуйя', img:'mango',         c:'#ffb321', text:'Тропики в насыщенном кофе'},
+  {line:'LIGHT', name:'Вишня-гранат',   img:'cherry-granat', c:'#d81b60', text:'Вишня, гранат и натуральный кофе'}
+];
+/* =========================================== */
+
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('ru-RU').replace(/ /g,' ') + ' ₸';
+const wa = t => 'https://wa.me/' + WHATSAPP + (t ? '?text=' + encodeURIComponent(t) : '');
+['heroWa','footWa'].forEach(i => $(i).href = wa('Здравствуйте! Интересует Chill Coffee.'));
+
+const words = FLAVORS.map(f => '<span>' + f.name + '</span>').join('');
+$('marq').innerHTML = words + words;
+
+$('rail').innerHTML = FLAVORS.map(f => `<article class="fl" data-l="${f.line}" style="--c:${f.c}">
+  <img src="img/${f.img}.jpg" alt="Chill Coffee ${f.line} ${f.name}" loading="lazy">
+  <div class="tx"><span class="tag t-${f.line}">${f.line}</span>${f.isNew ? ' <span class="tag t-NEW">новинка</span>' : ''}<h3>${f.name}</h3><p>${f.text}</p></div></article>`).join('');
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('.fl').forEach(c => c.hidden = b.dataset.f !== 'ALL' && c.dataset.l !== b.dataset.f);
+  $('rail').scrollTo({left:0});
+});
+const slide = d => { const c = $('rail').querySelector('.fl:not([hidden])'); $('rail').scrollBy({left:d * ((c ? c.offsetWidth : 260) + 16), behavior:'smooth'}); };
+$('prev').onclick = () => slide(-1); $('next').onclick = () => slide(1);
+
+$('price').innerHTML = TIERS.map((t,i) => `<div class="pr fade${t.best ? ' best' : ''}" data-i="${i}"><div class="q">${t.name}</div><small>${t.note}</small><div class="v">${fmt(t.price)}<i> / шт</i></div></div>`).join('');
+
+const qty = FLAVORS.map(() => 0);
+$('rows').innerHTML = FLAVORS.map((f,i) => `<div class="row"><img src="img/${f.img}.jpg" alt="" loading="lazy">
+  <div class="nm">${f.name}<small>${f.line}</small></div>
+  <div class="step"><button type="button" data-i="${i}" data-d="-6" aria-label="Минус упаковка: ${f.name}">−6</button>
+  <input id="q${i}" inputmode="numeric" value="0" aria-label="Банок: ${f.name}">
+  <button type="button" data-i="${i}" data-d="6" aria-label="Плюс упаковка: ${f.name}">+6</button></div></div>`).join('');
+
+const tierFor = c => { let t = TIERS[0]; for (const x of TIERS) if (c >= x.from) t = x; return t; };
+let lastMsg = '', lastTotal = 0;
+function calc(){
+  const cans = qty.reduce((a,b) => a + b, 0);
+  const t = tierFor(cans), total = cans * t.price, ok = cans > 0;
+  const next = TIERS.find(x => x.from > cans);
+  $('cans').textContent = cans;
+  $('unit').textContent = ok ? fmt(t.price) : '—';
+  $('total').textContent = fmt(total);
+  $('bar').style.width = (!ok ? 0 : next ? Math.min(100, (cans - t.from) / (next.from - t.from) * 100) : 100) + '%';
+  document.querySelectorAll('.pr').forEach(el => el.classList.toggle('on', ok && TIERS[+el.dataset.i] === t));
+  $('warn').textContent = !ok ? 'Добавьте вкусы, чтобы рассчитать заказ.' :
+    next ? 'Ещё ' + (next.from - cans) + ' шт., и цена станет ' + fmt(next.price) + '.' : 'У вас лучшая цена.';
+  const lines = FLAVORS.map((f,i) => qty[i] ? `• ${f.line} ${f.name}: ${qty[i]} шт.` : '').filter(Boolean);
+  const client = $('client').value.trim();
+  const msg = 'Здравствуйте! Заказ Chill Coffee с сайта.' + (client ? '\nКлиент: ' + client : '') + '\n' + lines.join('\n') +
+    '\nИтого: ' + cans + ' шт. × ' + fmt(t.price) + ' = ' + fmt(total);
+  $('sendWa').href = ok ? wa(msg) : '#order';
+  $('payKaspi').href = !ok ? '#order' : '#pay';
+  lastMsg = msg; lastTotal = total;
+  [$('sendWa'), $('payKaspi')].forEach(b => b.style.opacity = ok ? 1 : .45);
+}
+const setQ = (i, v) => { qty[i] = Math.max(0, v); $('q' + i).value = qty[i]; calc(); };
+$('rows').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setQ(+b.dataset.i, qty[+b.dataset.i] + +b.dataset.d); });
+$('rows').addEventListener('input', e => { if (e.target.id.startsWith('q')) { const i = +e.target.id.slice(1); qty[i] = Math.max(0, parseInt(e.target.value.replace(/\D/g,'')) || 0); calc(); } });
+$('client').addEventListener('input', calc);
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => setQ(3, qty[3] + 6)));
+calc();
+
+const dlg = $('pay');
+$('payKaspi').addEventListener('click', e => {
+  if (!lastTotal) return;
+  e.preventDefault();
+  $('payAmt').textContent = fmt(lastTotal);
+  $('payPhone').textContent = KASPI_PHONE;
+  $('payName').textContent = KASPI_NAME;
+  $('paidWa').href = wa(lastMsg + '\nОплатил через Kaspi на ' + KASPI_PHONE + '. Отправляю чек.');
+  $('copyMsg').textContent = '';
+  $('payLink').hidden = !KASPI_LINK; $('payLink').href = KASPI_LINK || '#';
+  try { dlg.showModal(); } catch (_) { dlg.setAttribute('open', ''); }
+});
+$('payClose').addEventListener('click', () => { try { dlg.close(); } catch (_) { dlg.removeAttribute('open'); } });
+$('copyPhone').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(KASPI_PHONE.replace(/\s/g,'')); $('copyMsg').textContent = 'Номер скопирован'; }
+  catch (_) { $('copyMsg').textContent = 'Скопируйте номер вручную'; }
+});
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+document.querySelectorAll('.fade').forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
